@@ -11,6 +11,7 @@ import * as migration_20261029_000009_add_media_storage_fields from './20261029_
 import * as migration_20261030_000010_add_partners from './20261030_000010_add_partners';
 import * as migration_20261030_000011_add_missing_content_fields from './20261030_000011_add_missing_content_fields';
 import * as migration_20261030_000012_add_office_seo_slug_fields from './20261030_000012_add_office_seo_slug_fields';
+import * as migration_20261127_000013_add_missing_locked_docs_rels_columns from './20261127_000013_add_missing_locked_docs_rels_columns';
 
 export const migrations = [
   {
@@ -77,5 +78,10 @@ export const migrations = [
     up: migration_20261030_000012_add_office_seo_slug_fields.up,
     down: migration_20261030_000012_add_office_seo_slug_fields.down,
     name: '20261030_000012_add_office_seo_slug_fields'
+  },
+  {
+    up: migration_20261127_000013_add_missing_locked_docs_rels_columns.up,
+    down: migration_20261127_000013_add_missing_locked_docs_rels_columns.down,
+    name: '20261127_000013_add_missing_locked_docs_rels_columns'
   },
 ];
