@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { buildConfig, type CollectionConfig } from "payload";
-import { s3Storage } from "@payloadcms/storage-s3";
+import { mediaStorage } from "./media-storage.mjs";
 import { AboutPage, Articles, ComparisonRows, Faqs, HomepageFacilities, Kategori, PageLayout, Kantor, Leads, LayananKantor, Media, Partners, Promotions, Services, SiteSettings, Testimonials, WhatsAppNumbers, isAdmin } from "./payload/collections/content";
 import { lexicalEditor, FixedToolbarFeature, HeadingFeature } from "@payloadcms/richtext-lexical";
 
@@ -52,31 +52,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Services, Kantor, LayananKantor, Kategori, Articles, WhatsAppNumbers, Media, Partners, Promotions, Testimonials, ComparisonRows, PageLayout, Faqs, HomepageFacilities, Leads],
-  plugins: [
-    s3Storage({
-      bucket: "media",
-      clientUploads: true,
-      collections: {
-        media: {
-          prefix: "",
-          disableLocalStorage: true,
-          generateFileURL: ({ filename, prefix }) => {
-            const objectPath = [prefix, filename].filter((part): part is string => Boolean(part)).map((part) => encodeURIComponent(part)).join("/");
-            return `${process.env.SUPABASE_URL ?? "https://qbfgapkitvhlylyrbivs.supabase.co"}/storage/v1/object/public/media/${objectPath}`;
-          },
-        },
-      },
-      config: {
-        endpoint: process.env.SUPABASE_S3_ENDPOINT ?? "https://qbfgapkitvhlylyrbivs.storage.supabase.co/storage/v1/s3",
-        region: process.env.SUPABASE_S3_REGION ?? "ap-northeast-1",
-        forcePathStyle: true,
-        credentials: {
-          accessKeyId: process.env.SUPABASE_S3_ACCESS_KEY ?? "",
-          secretAccessKey: process.env.SUPABASE_S3_SECRET_KEY ?? "",
-        },
-      },
-    }),
-  ],
+  plugins: [mediaStorage()],
   globals: [SiteSettings, AboutPage],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [

@@ -2,7 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { buildConfig } from "payload";
-import { s3Storage } from "@payloadcms/storage-s3";
+import { mediaStorage } from "./media-storage.mjs";
 import sharp from "sharp";
 import { lexicalEditor, FixedToolbarFeature, HeadingFeature } from "@payloadcms/richtext-lexical";
 
@@ -170,16 +170,7 @@ export default buildConfig({
       HeadingFeature({ enabledHeadingSizes: ["h2", "h3", "h4"] }),
     ],
   }),
-  plugins: [s3Storage({
-    clientUploads: true,
-    collections: { media: { prefix: "", disableLocalStorage: true, generateFileURL: ({ filename, prefix }) => { const objectPath = [prefix, filename].filter(Boolean).map((part) => encodeURIComponent(part)).join("/"); return `${process.env.SUPABASE_URL ?? "https://qbfgapkitvhlylyrbivs.supabase.co"}/storage/v1/object/public/media/${objectPath}`; } } },
-    config: {
-      endpoint: process.env.SUPABASE_S3_ENDPOINT ?? "https://qbfgapkitvhlylyrbivs.storage.supabase.co/storage/v1/s3",
-      region: process.env.SUPABASE_S3_REGION ?? "ap-northeast-1",
-      forcePathStyle: true,
-      credentials: { accessKeyId: process.env.SUPABASE_S3_ACCESS_KEY ?? "", secretAccessKey: process.env.SUPABASE_S3_SECRET_KEY ?? "" },
-    },
-  })],
+  plugins: [mediaStorage()],
   globals: [SiteSettings, AboutPage],
   db: postgresAdapter({
     generateSchemaOutputFile: path.resolve(dirname, "payload-generated-schema.ts"),

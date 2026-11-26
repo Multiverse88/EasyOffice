@@ -35,6 +35,7 @@ COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/next.config.ts ./next.config.ts
 COPY --from=builder /app/payload.config.ts ./payload.config.ts
 COPY --from=builder /app/payload.config.mjs ./payload.config.mjs
+COPY --from=builder /app/media-storage.mjs ./media-storage.mjs
 COPY --from=builder /app/tsconfig.json ./tsconfig.json
 COPY --from=builder /app/scripts ./scripts
 COPY --from=builder /app/migrations ./migrations
